@@ -1,8 +1,8 @@
+// Desenha o trem com sua arte original (sem tingir o sprite todo)
 draw_self();
 
-if (variable_global_exists("debug_overlay") && global.debug_overlay) {
-	draw_set_halign(fa_center);
-	var _dbg = state + " (" + string(route_index) + "/" + string(array_length(route)) + ")";
-	draw_text_transformed_color(x, y - 12, _dbg, 0.35, 0.35, 0, c_yellow, c_yellow, c_yellow, c_yellow, 1);
-	draw_set_halign(fa_left);
-}
+// Pequeno emblema da cor da linha na cabine do trem
+var _col = GetLineColorValue(line_color);
+var _bx = x + lengthdir_x(-2 * image_xscale, image_angle);
+var _by = y + lengthdir_y(-2 * image_xscale, image_angle) - 1;
+draw_rectangle_color(_bx - 1, _by - 1, _bx + 1, _by + 1, _col, _col, _col, _col, false);

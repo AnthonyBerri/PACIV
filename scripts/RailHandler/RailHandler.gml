@@ -51,6 +51,9 @@ function PlaceRail(_gx, _gy, _rot, _type) {
 
 	global.grid[_gx][_gy].rail = _rail;
 	array_push(global.rails, _rail);
+
+	PlaySFX(global.snd_place, random_range(0.92, 1.08));
+	TutorialNotifyRailPlaced(_type);
 	return _rail;
 }
 
@@ -69,6 +72,8 @@ function RemoveRail(_gx, _gy) {
 		array_delete(global.rails, _index, 1);
 	}
 	instance_destroy(_rail);
+	PlaySFX(global.snd_remove, 1.0);
+	TutorialNotifyRailRemoved();
 	return true;
 }
 

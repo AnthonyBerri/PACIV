@@ -1,6 +1,9 @@
 #macro TILE_SIZE 8
 #macro GRID_W 40 // 320 / 8
 #macro GRID_H 22 // 176 / 8 (deixa 4px de margem inferior em 180px)
+#macro GUI_SCALE 5
+#macro GUI_W 1600
+#macro GUI_H 900
 
 function GridInit() {
 	global.grid = array_create(GRID_W);

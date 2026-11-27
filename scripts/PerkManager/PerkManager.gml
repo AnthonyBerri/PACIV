@@ -125,4 +125,5 @@ function OpenWeekRewardScreen() {
 	if (!instance_exists(O_WeekRewardUI)) {
 		instance_create_layer(0, 0, "Instances", O_WeekRewardUI);
 	}
+	TutorialTrigger("first_week");
 }

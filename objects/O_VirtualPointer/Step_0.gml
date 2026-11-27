@@ -1,4 +1,8 @@
-if (global.game_over || global.week_pending_reward) {
+if (global.game_over || global.week_pending_reward || global.in_pause_menu) {
+	exit;
+}
+
+if (variable_global_exists("tutorial_modal_pause") && global.tutorial_modal_pause) {
 	exit;
 }
 
@@ -24,12 +28,19 @@ y = clamp(y, TILE_SIZE * 0.5, (GRID_H - 1) * TILE_SIZE + (TILE_SIZE * 0.5));
 // Rotacao (X ou botao do meio do mouse)
 if (keyboard_check_pressed(ord("X")) || mouse_check_button_pressed(mb_middle)) {
 	rot = (rot + 1) % 4;
+	PlaySFX(global.snd_rotate, 1.0);
+	TutorialNotifyRotated();
 }
 
 var _gx = WorldToGridX(x);
 var _gy = WorldToGridY(y);
 var _gui_y = device_mouse_y_to_gui(0);
-var _over_hud = (_gui_y >= 154 || _gui_y <= 15);
+var _over_hud = (_gui_y >= 154 * GUI_SCALE || _gui_y <= 15 * GUI_SCALE);
+
+// Evita construir ao clicar no balao do tutorial quando visivel
+if (instance_exists(O_MascotTutorial) && O_MascotTutorial.current_tip != undefined && _gui_y <= 245) {
+	_over_hud = true;
+}
 
 // Construir com mouse esquerdo (ou Z)
 if ((mouse_check_button(mb_left) && !_over_hud) || keyboard_check_pressed(ord("Z"))) {

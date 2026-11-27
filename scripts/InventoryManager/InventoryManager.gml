@@ -56,10 +56,10 @@ function InventoryRefund(_inv, _type) {
 }
 
 function DrawInventory(_inv) {
-	var _slot_spacing = 18;
+	var _slot_spacing = 18 * GUI_SCALE; // 90px
 	var _total_w = _inv.inventory_size * _slot_spacing;
-	var _start_x = (320 - _total_w) * 0.5 + (_slot_spacing * 0.5);
-	var _y = 166;
+	var _start_x = (GUI_W - _total_w) * 0.5 + (_slot_spacing * 0.5);
+	var _y = 166 * GUI_SCALE; // 830px
 
 	draw_set_halign(fa_center);
 	draw_set_valign(fa_top);
@@ -68,25 +68,25 @@ function DrawInventory(_inv) {
 		var _sx = _start_x + (i * _slot_spacing);
 		var _slot = _inv.slots[i];
 
-		draw_sprite(S_InventorySlot, 0, _sx - 4, _y - 4);
+		draw_sprite_ext(S_InventorySlot, 0, _sx - (4 * GUI_SCALE), _y - (4 * GUI_SCALE), GUI_SCALE, GUI_SCALE, 0, c_white, 1);
 
 		if (_slot.unlocked) {
 			if (_slot.type == RAIL_TYPE.CROSS) {
-				draw_sprite(S_StraightRail, 0, _sx, _y);
-				draw_sprite_ext(S_StraightRail, 0, _sx, _y, 1, 1, 90, c_white, 1);
+				draw_sprite_ext(S_StraightRail, 0, _sx, _y, GUI_SCALE, GUI_SCALE, 0, c_white, 1);
+				draw_sprite_ext(S_StraightRail, 0, _sx, _y, GUI_SCALE, GUI_SCALE, 90, c_white, 1);
 			} else {
-				draw_sprite(_slot.sprite, 0, _sx, _y);
+				draw_sprite_ext(_slot.sprite, 0, _sx, _y, GUI_SCALE, GUI_SCALE, 0, c_white, 1);
 			}
 
 			var _col = (_slot.count > 0) ? c_white : c_red;
-			draw_text_transformed_color(_sx, _y + 5, string(_slot.count), 0.45, 0.45, 0, _col, _col, _col, _col, 1);
+			draw_text_transformed_color(_sx, _y + 24, string(_slot.count), 1.6, 1.6, 0, _col, _col, _col, _col, 1);
 		} else {
-			draw_sprite_ext(_slot.sprite, 0, _sx, _y, 1, 1, 0, c_dkgray, 0.4);
-			draw_text_transformed_color(_sx, _y + 5, "-", 0.45, 0.45, 0, c_gray, c_gray, c_gray, c_gray, 1);
+			draw_sprite_ext(_slot.sprite, 0, _sx, _y, GUI_SCALE, GUI_SCALE, 0, c_dkgray, 0.4);
+			draw_text_transformed_color(_sx, _y + 24, "-", 1.6, 1.6, 0, c_gray, c_gray, c_gray, c_gray, 1);
 		}
 
 		if (_inv.selected_slot == i) {
-			draw_sprite(S_SelectedFlag, 0, _sx - 4, _y - 14);
+			draw_sprite_ext(S_SelectedFlag, 0, _sx - (4 * GUI_SCALE), _y - (14 * GUI_SCALE), GUI_SCALE, GUI_SCALE, 0, c_white, 1);
 		}
 	}
 

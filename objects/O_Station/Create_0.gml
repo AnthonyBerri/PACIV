@@ -1,3 +1,5 @@
+var _cfg = GetDifficultyConfig();
+
 station_role = "destination"; // "depot" ou "destination"
 line_color = LINE_COLOR.RED;
 
@@ -14,9 +16,8 @@ trains = [];
 // Destino (requerimentos e sobrecarga)
 demand_count = 1;
 max_demand = 6;
-demand_interval = 7.0; // segundos entre pedidos
+demand_interval = _cfg.demand_interval;
 demand_timer = 0;
 
 overload_timer = 0;
-overload_max = 18.0; // segundos em sobrecarga antes do Game Over
-
+overload_max = _cfg.overload_max;

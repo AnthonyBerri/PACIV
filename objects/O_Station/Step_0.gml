@@ -5,6 +5,10 @@ if (global.game_paused) {
 var _dt = (delta_time / 1000000) * global.game_speed;
 
 if (station_role == "destination") {
+	if (variable_global_exists("tutorial_lock_clock") && global.tutorial_lock_clock) {
+		demand_count = max(1, demand_count);
+		exit;
+	}
 	var _slow_mult = (variable_global_exists("perks")) ? global.perks.demand_slow_mult : 1.0;
 
 	if (demand_count < max_demand) {
@@ -13,6 +17,12 @@ if (station_role == "destination") {
 		if (demand_timer >= demand_interval) {
 			demand_timer -= demand_interval;
 			demand_count += 1;
+			if (demand_count >= 4) {
+				if (demand_count == 4 || demand_count == max_demand) {
+					PlaySFX(global.snd_alert, 1.0);
+				}
+				TutorialTrigger("overload_warn");
+			}
 		}
 	} else {
 		overload_timer += _dt;
@@ -47,11 +57,12 @@ if (station_role == "destination") {
 		if (_best_dest != noone) {
 			var _route = FindRailPath(entry_gx, entry_gy, _best_dest.entry_gx, _best_dest.entry_gy);
 			if (_route != undefined && array_length(_route) > 0) {
-				global.debug_info = "ROTA OK: " + string(array_length(_route)) + " tiles | train=" + _train.state;
 				_train.target_station = _best_dest;
 				_train.route = _route;
 				_train.route_index = 0;
 				_train.state = "to_dest";
+				PlaySFX(global.snd_dispatch, random_range(0.95, 1.05));
+				TutorialTrigger("first_dispatch");
 			} else {
 				var _sc = GridGetCell(entry_gx, entry_gy);
 				var _tc = GridGetCell(_best_dest.entry_gx, _best_dest.entry_gy);

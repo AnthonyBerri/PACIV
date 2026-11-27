@@ -19,6 +19,7 @@ if (keyboard_check_pressed(ord("2")) && array_length(options) >= 2) _pick = 1;
 if (keyboard_check_pressed(ord("3")) && array_length(options) >= 3) _pick = 2;
 
 if (_pick != -1) {
+	PlaySFX(global.snd_deliver, 1.2);
 	ApplyRewardOption(options[_pick]);
 	global.week_pending_reward = false;
 	global.deliveries_this_week = 0;
